@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Comic Sans MS', cursive;
+  }
+
+  body {
+    background: white;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 2s ease;
+  }
+
+  .container {
+    text-align: center;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    color: black;
+  }
+
+  /* Candle */
+  .candle {
+    width: 20px;
+    height: 80px;
+    background: #ddd;
+    margin: auto;
+    border-radius: 5px;
+    position: relative;
+  }
+
+  .flame {
+    width: 20px;
+    height: 30px;
+    background: orange;
+    border-radius: 50%;
+    position: absolute;
+    top: -30px;
+    cursor: pointer;
+    animation: flicker 0.2s infinite;
+  }
+
+  @keyframes flicker {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  /* Candle dots */
+  .dots {
+    position: absolute;
+    bottom: 50px;
+    width: 300px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    background: yellow;
+    border-radius: 50%;
+    opacity: 0;
+    animation: appear 0.5s forwards;
+  }
+
+  @keyframes appear {
+    to { opacity: 1; }
+  }
+
+  /* Reveal */
+  .reveal {
+    text-align: center;
+    color: white;
+    opacity: 0;
+    transition: opacity 2s ease;
+  }
+
+  .reveal h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle, pink 2px, transparent 2px),
+      radial-gradient(circle, yellow 2px, transparent 2px);
+    background-size: 40px 40px;
+    animation: fall 5s linear infinite;
+  }
+
+  @keyframes fall {
+    from { background-position: 0 0; }
+    to { background-position: 0 300px; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="start">
+  <h1>Blow the Candle</h1>
+  <div class="candle">
+    <div class="flame" id="flame"></div>
+  </div>
+</div>
+
+<div class="dots hidden" id="dots">
+  <div class="dot" style="animation-delay:0s"></div>
+  <div class="dot" style="animation-delay:0.3s"></div>
+  <div class="dot" style="animation-delay:0.6s"></div>
+  <div class="dot" style="animation-delay:0.9s"></div>
+  <div class="dot" style="animation-delay:1.2s"></div>
+</div>
+
+<div class="reveal hidden" id="reveal">
+  <h2>Happy Valentine’s Day kuljit g ❤️</h2>
+  <p>With love & warmth 💖</p>
+</div>
+
+<div class="confetti hidden" id="confetti"></div>
+
+<script>
+  const flame = document.getElementById("flame");
+  const dots = document.getElementById("dots");
+  const reveal = document.getElementById("reveal");
+  const confetti = document.getElementById("confetti");
+
+  flame.addEventListener("click", () => {
+    flame.classList.add("hidden");
+
+    setTimeout(() => {
+      document.body.style.background = "#0b1c3d";
+      dots.classList.remove("hidden");
+    }, 800);
+
+    setTimeout(() => {
+      reveal.classList.remove("hidden");
+      reveal.style.opacity = 1;
+      confetti.classList.remove("hidden");
+    }, 3000);
+  });
+</script>
+
+</body>
+</html>
